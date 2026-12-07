@@ -15,7 +15,8 @@ from hellen_alphabet.alpha.public.address import AUTHORITY_RE, Address
 class IResolver(Protocol):
     """Модуль, умеющий разрешить адреса своего authority."""
 
-    authority: str
+    @property
+    def authority(self) -> str: ...
 
     async def resolve(self, address: Address) -> object: ...
 

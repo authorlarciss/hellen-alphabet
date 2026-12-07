@@ -25,8 +25,24 @@ class FakeResolver:
         return self.value
 
 
+class PropertyResolver:
+    """Резолвер с authority как свойством: протокол не требует setter."""
+
+    @property
+    def authority(self) -> str:
+        return "axis"
+
+    async def resolve(self, address: Address) -> object:
+        return address.id
+
+
 def test_fake_resolver_satisfies_protocol() -> None:
     resolver: IResolver = FakeResolver("axis", "entity")
+    assert resolver.authority == "axis"
+
+
+def test_property_authority_satisfies_protocol() -> None:
+    resolver: IResolver = PropertyResolver()
     assert resolver.authority == "axis"
 
 
