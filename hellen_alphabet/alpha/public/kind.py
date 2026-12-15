@@ -9,17 +9,17 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
-KIND_RE = re.compile(r"[a-z][a-z0-9_]*")
+KIND_RE = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*")
 
 
 class Kind(str):
-    """Открытый вид объекта: строчная латиница, цифры и подчёркивание."""
+    """Открытый вид объекта: строчная латиница, цифры, `_` и `.`-сегменты."""
 
     __slots__ = ()
 
     def __new__(cls, value: str) -> Kind:
         if KIND_RE.fullmatch(value) is None:
-            raise ValueError(f"вид {value!r}: нужна строчная латиница, цифры и подчёркивание")
+            raise ValueError(f"вид {value!r}: нужны строчные dot-сегменты из латиницы, цифр и `_`")
         return super().__new__(cls, value)
 
 

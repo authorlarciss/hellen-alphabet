@@ -9,7 +9,19 @@ import pytest
 from hellen_alphabet.psi.contracts.alpha import Kind, KindRegistry, UnknownKindError
 
 
-@pytest.mark.parametrize("name", ["a", "summary", "session_created", "turn_user", "a1_b2"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "a",
+        "summary",
+        "session_created",
+        "turn_user",
+        "a1_b2",
+        "agent.session",
+        "hellen.agent.turn",
+        "video.collection_item",
+    ],
+)
 def test_valid_kind(name: str) -> None:
     kind = Kind(name)
     assert kind == name
@@ -20,7 +32,17 @@ def test_valid_kind(name: str) -> None:
 
 @pytest.mark.parametrize(
     "name",
-    ["", "Session", "1session", "session-created", "session created", "session.created", "сессия"],
+    [
+        "",
+        "Session",
+        "1session",
+        "session-created",
+        "session created",
+        "session..turn",
+        "session.",
+        ".session",
+        "сессия",
+    ],
 )
 def test_invalid_kind(name: str) -> None:
     with pytest.raises(ValueError):
